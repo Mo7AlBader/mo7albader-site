@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PromptsIndex from "@/components/prompts/PromptsIndex";
+import { prompts } from "@/lib/prompts";
 
 const description =
   "مكتبة برومبتات جاهزة يستخدمها محمد البدر للتخطيط والعمل العميق والمراجعة الأسبوعية وإدارة المنتج. عبّي الفراغات وانسخ البرومبت أو افتحه مباشرة في ChatGPT أو Claude.";
@@ -7,6 +8,8 @@ const description =
 export const metadata: Metadata = {
   title: "مكتبة البرومبتات",
   description,
+  // stays out of search while every prompt in the library is a demo
+  robots: prompts.every((p) => p.placeholder) ? { index: false, follow: true } : undefined,
   alternates: { canonical: "/prompts" },
   openGraph: {
     type: "website",

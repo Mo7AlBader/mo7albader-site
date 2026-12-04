@@ -17,6 +17,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title,
     description,
+    // demo prompts stay out of search until the real library replaces them
+    robots: prompt.placeholder ? { index: false, follow: true } : undefined,
     alternates: { canonical: `/prompts/${prompt.slug}` },
     openGraph: {
       type: "article",
