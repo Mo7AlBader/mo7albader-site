@@ -25,6 +25,20 @@ export default function AboutContent() {
             {lang === "ar" ? "من هو محمد البدر؟" : "Who is Mohammed AlBader?"}
           </h1>
           <p className="mt-5 leading-[1.9] text-muted">{aboutIntro[lang]}</p>
+
+          {/* plain img with a descriptive file name, alt and caption: what Google Images reads */}
+          <figure className="mt-8 max-w-[320px]">
+            <img
+              src="/mohammed-albader.jpg"
+              alt={lang === "ar" ? "محمد البدر، مدير منتج في سلة ومؤسس AbdihQT" : "Mohammed AlBader, Product Manager at Salla and founder of AbdihQT"}
+              width={800}
+              height={1000}
+              className="h-auto w-full rounded-2xl border border-line"
+            />
+            <figcaption className="mt-2 text-sm text-muted">
+              {lang === "ar" ? "محمد البدر، مدير منتج في سلة" : "Mohammed AlBader, Product Manager at Salla"}
+            </figcaption>
+          </figure>
         </section>
 
         <section className="mx-auto w-full max-w-[760px] px-5 pb-16 md:px-8">

@@ -90,7 +90,7 @@ export default function Hero() {
             {/* real photo (transparent PNG sits on the gradient) */}
             <Image
               src="/mohammed.png"
-              alt="محمد البدر"
+              alt="محمد البدر (Mohammed AlBader)، مدير منتج في سلة"
               fill
               priority
               sizes="(min-width: 640px) 360px, 240px"

@@ -243,7 +243,7 @@ export default function BioContent({ initialProgress }: { initialProgress: numbe
               />
               <Image
                 src="/mohammed.png"
-                alt="محمد البدر"
+                alt="محمد البدر (Mohammed AlBader)، مدير منتج في سلة"
                 fill
                 priority
                 sizes="112px"

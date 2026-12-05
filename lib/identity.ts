@@ -41,11 +41,10 @@ export const personJsonLd = {
     "محمد البدر، مدير منتج في سلة من الرياض. يبني وينمّي منتجات SaaS عبر المنتج والمحتوى والبيانات والذكاء الاصطناعي، ومؤسس AbdihQT. Mohammed AlBader is a Product Manager at Salla and founder of AbdihQT.",
   url: SITE,
   mainEntityOfPage: SITE,
-  image: {
-    "@type": "ImageObject",
-    url: `${SITE}/mohammed.png`,
-    caption: NAME_AR,
-  },
+  image: [
+    { "@type": "ImageObject", url: `${SITE}/mohammed-albader.jpg`, width: 800, height: 1000, caption: `${NAME_AR} | ${NAME_EN}` },
+    { "@type": "ImageObject", url: `${SITE}/mohammed-albader-square.jpg`, width: 700, height: 700, caption: `${NAME_AR} | ${NAME_EN}` },
+  ],
   address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressCountry: "SA" },
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Hafr AlBatin" },

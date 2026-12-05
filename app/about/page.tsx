@@ -12,8 +12,15 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/about" },
   robots: { index: true, follow: true },
-  openGraph: { type: "profile", title, description, url: "/about", locale: "ar_SA" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: {
+    type: "profile",
+    title,
+    description,
+    url: "/about",
+    locale: "ar_SA",
+    images: [{ url: "/mohammed-albader.jpg", width: 800, height: 1000, alt: NAME_AR }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/mohammed-albader.jpg"] },
 };
 
 const jsonLd = {
@@ -26,6 +33,7 @@ const jsonLd = {
       name: `${NAME_AR} | ${NAME_EN}`,
       inLanguage: "ar",
       about: { "@id": PERSON_ID },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE}/mohammed-albader.jpg`, caption: NAME_AR },
       mainEntity: aboutQA.map((item) => ({
         "@type": "Question",
         name: item.q.ar,
