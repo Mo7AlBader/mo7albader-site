@@ -3,7 +3,7 @@ import PromptsIndex from "@/components/prompts/PromptsIndex";
 import { prompts } from "@/lib/prompts";
 
 const description =
-  "مكتبة برومبتات جاهزة يستخدمها محمد البدر للتخطيط والعمل العميق والمراجعة الأسبوعية وإدارة المنتج. عبّي الفراغات وانسخ البرومبت أو افتحه مباشرة في ChatGPT أو Claude.";
+  "مكتبة برومبتات جاهزة يستخدمها محمد البدر. عبّي الفراغات وانسخ البرومبت أو افتحه مباشرة في ChatGPT أو Claude.";
 
 export const metadata: Metadata = {
   title: "مكتبة البرومبتات",

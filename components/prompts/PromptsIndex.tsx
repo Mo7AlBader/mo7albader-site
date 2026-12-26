@@ -20,6 +20,8 @@ import {
 export default function PromptsIndex() {
   const { lang } = useLang();
   const all = useMemo(() => sortedPrompts(), []);
+  // only offer categories that have at least one prompt
+  const usedDomains = useMemo(() => domains.filter((d) => all.some((p) => p.domain === d.id)), [all]);
 
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -88,7 +90,7 @@ export default function PromptsIndex() {
 
         <section id="library" className="mx-auto w-full max-w-[1120px] scroll-mt-24 px-5 py-8 md:px-8">
           <FilterBar
-            options={[{ id: "all", label: promptsUI.all }, ...domains.map((d) => ({ id: d.id, label: d.label }))]}
+            options={[{ id: "all", label: promptsUI.all }, ...usedDomains.map((d) => ({ id: d.id, label: d.label }))]}
             active={filter}
             onFilter={(id) => {
               setFilter(id);
