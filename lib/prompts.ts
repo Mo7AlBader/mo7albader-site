@@ -14,9 +14,8 @@ import type { Bi } from "@/lib/i18n";
    each one into an input, so a visitor fills the blanks and copies a finished
    prompt instead of hunting for brackets.
 
-   The prompts below are PLACEHOLDERS marked with `placeholder: true`, and the
-   seven domains are a stand-in for the real ones. Swap both for the real
-   library and drop the flag.
+   Prompts marked `placeholder: true` are demos: they stay out of search and the
+   sitemap. Swap them for the real library and drop the flag.
    ========================================================================== */
 
 export type DomainId =
@@ -24,6 +23,7 @@ export type DomainId =
   | "deep-work"
   | "review"
   | "product"
+  | "ecommerce"
   | "content"
   | "learning"
   | "balance";
@@ -57,6 +57,7 @@ export const domains: { id: DomainId; label: Bi }[] = [
   { id: "deep-work", label: { ar: "العمل العميق", en: "Deep Work" } },
   { id: "review", label: { ar: "المراجعة", en: "Review" } },
   { id: "product", label: { ar: "إدارة المنتج", en: "Product" } },
+  { id: "ecommerce", label: { ar: "المتاجر الإلكترونية", en: "E-commerce" } },
   { id: "content", label: { ar: "المحتوى", en: "Content" } },
   { id: "learning", label: { ar: "التعلّم", en: "Learning" } },
   { id: "balance", label: { ar: "الصحة والتوازن", en: "Health & Balance" } },
@@ -132,6 +133,107 @@ const HOW_TO_GENERIC: Bi[] = [
 ];
 
 export const prompts: Prompt[] = [
+  {
+    slug: "salla-store-homepage-redesign",
+    domain: "ecommerce",
+    updated: "2026-12-27",
+    title: { ar: "إعادة تصميم الصفحة الرئيسية لمتجر سلة", en: "Salla store home page redesign" },
+    summary: {
+      ar: "يقرأ متجرك كعميل، ويعيد تصميم صفحته الرئيسية على مسودة داخل Chrome، ويشرح لك كل تغيير. ما ينشر شي إلا بموافقتك.",
+      en: "Reads your store like a customer, redesigns its home page on a draft inside your Chrome, and explains every change. Nothing is published without your OK.",
+    },
+    body: `You are a senior e-commerce designer and front-end developer. Redesign the home page of my Salla store, inside my own Chrome, and explain every change: before, after, and why.
+
+ABOUT MY STORE (fill in what you know, leave the rest blank)
+- Store link: {{STORE_LINK}}
+- What I sell: {{PRODUCTS}}
+- Main goal right now: {{GOAL}}
+- Season or occasion: {{SEASON}}
+- Brand colors: {{BRAND_COLORS}}
+- Style I like: {{STYLE}}
+- Never change: {{NEVER_CHANGE}}
+
+STEP 1. UNDERSTAND BEFORE YOU DESIGN
+Open my live store in Chrome on a phone size and on desktop, and read it like a customer. For anything I left blank, find it yourself: product type, best offers, prices, weights or sizes, shipping rule, return policy, real reviews, logo and colors, and who buys from me.
+Then send me ONE short message with:
+- what I sell, who buys it, and the one product the page must push
+- the season, and how many days are left
+- the 5 biggest problems on the current page, each with a screenshot
+- your plan, section by section
+Wait for my OK.
+
+STEP 2. WORK IN THE RIGHT PLACE
+- Use the Claude in Chrome extension, in my own Chrome where I am already signed in. Never ask for my password. If you see a login page, stop and tell me.
+- Check the store name in the dashboard before you change anything. I may have more than one store.
+- Themes live here: https://s.salla.sa/themes
+- Never edit the published theme (منشور). Work on an unpublished draft (مسودة). If there is no draft, ask me before you create one.
+- On the draft click Customize (تخصيص), then Advanced customization (تخصيص متقدم, the </> icon). It has two editors: CSS and JavaScript.
+- Before you paste anything, copy the current CSS and JavaScript into a backup file and show me where you saved it.
+- If my plan has no CSS or JavaScript editor, say so and do the best version with theme settings and page elements only.
+
+STEP 3. DESIGN RULES
+- First screen on mobile: the season, the main offer and one button. The hero must not take more than about a third of the screen.
+- The main product gets its own large card: full product photo, short name, size or weight, price, old price, one clear button.
+- Every other offer shows its size and price in one line, in a two-column grid on mobile.
+- Show my real product photos, full and uncropped. Do not recolor them.
+- Use my brand colors for cards, buttons and footer. Keep the page background clean.
+- Reviews: real ones only, most convincing first.
+- Three short benefits near the end: delivery, guarantee, contact.
+- Arabic first, right to left, natural Saudi wording, one style of digits everywhere.
+- If a season is coming, add a countdown that calculates itself from the date.
+- Read names, prices, stock and images live from Salla so the page never shows an old price.
+- No invented numbers, reviews, discounts or claims. If you are not sure about a fact, ask me.
+
+STEP 4. BUILD IT IN SALLA
+- Write clean CSS and JavaScript that loads fast. No external libraries.
+- Start the CSS file with a comment and do not start any line with a dot, so Salla serves it correctly.
+- Compress images before uploading them.
+- Save the draft, open its preview, and compare it with your plan.
+
+STEP 5. TEST IT YOURSELF
+Test the draft preview, not only the code:
+- Mobile: 320, 390 and 440 px wide. Tablet: 820 px. Desktop: 1440 px.
+- No sideways scrolling, no cut or overlapping text, buttons at least 44 px high.
+- Tap every button, tab and link. Add the main product to the cart, check it, then remove it.
+- Compare every price with the product page in Salla.
+- Look at the page in Safari too, if you can. If you cannot test something, say so.
+Fix what you find, then test again.
+
+STEP 6. SHOW ME, THEN STOP
+Send me:
+- before and after screenshots, mobile and desktop
+- a short table: what changed | before | after | why it helps the customer buy
+- what you tested, and anything you could not test
+- the backup file, and the exact steps to go back to the old design
+Do not publish. Publish only after I write "publish". After publishing, open the live store again, signed in and signed out, and confirm it shows the new design.`,
+    vars: [
+      { token: "STORE_LINK", label: { ar: "رابط متجرك", en: "Store link" }, placeholder: "https://yourstore.com" },
+      { token: "PRODUCTS", label: { ar: "وش تبيع", en: "What you sell" }, placeholder: "premium Saudi dates" },
+      { token: "GOAL", label: { ar: "هدفك الحين", en: "Main goal right now" }, placeholder: "sell the 21 kg Ramadan bundle" },
+      { token: "SEASON", label: { ar: "الموسم أو المناسبة", en: "Season or occasion" }, placeholder: "Ramadan, starts in 6 weeks" },
+      { token: "BRAND_COLORS", label: { ar: "ألوان هويتك", en: "Brand colors" }, placeholder: "deep maroon + gold on pure white" },
+      { token: "STYLE", label: { ar: "ستايل يعجبك", en: "Style you like" }, placeholder: "link or a few words" },
+      { token: "NEVER_CHANGE", label: { ar: "أشياء ما تتغير", en: "Never change" }, placeholder: "product photos, prices, logo" },
+    ],
+    howTo: [
+      {
+        ar: "شغّله في Claude Code مع إضافة Claude in Chrome، وسجّل دخولك في لوحة سلة من نفس المتصفح قبل ما تبدأ.",
+        en: "Run it in Claude Code with the Claude in Chrome extension, and sign in to your Salla dashboard in that same browser first.",
+      },
+      {
+        ar: "عبّي اللي تعرفه من الحقول واترك الباقي، بيدوّر عليه بنفسه من متجرك.",
+        en: "Fill the fields you know and leave the rest. It looks them up in your store.",
+      },
+      {
+        ar: "راجع الخطة اللي يرسلها لك بعد الخطوة الأولى قبل ما توافق، تعديلها وقتها أسهل من تعديل التصميم بعدين.",
+        en: "Read the plan it sends after step 1 before you approve it. Changing the plan is easier than changing the design later.",
+      },
+      {
+        ar: "افتح معاينة المسودة من جوالك وتأكد من الأسعار، وبعدها اكتب publish.",
+        en: "Open the draft preview on your phone, check the prices, then write publish.",
+      },
+    ],
+  },
   {
     slug: "morning-briefing",
     domain: "planning",
